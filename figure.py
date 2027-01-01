@@ -1,83 +1,133 @@
-"""Generate the README figure from sensor replay. No plotting package needed."""
+"""Generate the directional plot and publication figure from the recorded trials."""
 from html import escape
-from statistics import median
+from math import radians, sin, cos
 
-from study import ROOT, Policy, load, score, summary, diagnostics
+from study import ROOT, Policy, score, summary
 
-INK, MUTED, BG = "#102d36", "#465e65", "#fafaf7"
-TEAL, RED, GRID = "#007567", "#ba411e", "#cbd6d4"
+INK, MUTED, BLUE = "#11243b", "#465a72", "#144fd0"
+RULE, GRID = "#b8c7d8", "#d5e0ec"
+FONT = "Arial, Helvetica, sans-serif"
+
+
+def label(x, y, value, size, colour=INK, weight=400, align="start", spacing=0):
+    return (f'<text x="{x}" y="{y}" font-family="{FONT}" font-size="{size}" '
+            f'font-weight="{weight}" fill="{colour}" text-anchor="{align}" '
+            f'letter-spacing="{spacing}">{escape(str(value))}</text>')
+
+
+def bearing_plot(trials):
+    """Angles encode software targets. Radius separates repeats at the same mark."""
+    def point(angle, radius):
+        a = radians(angle)
+        return f"{400 + sin(a)*radius:.2f},{706 - cos(a)*radius:.2f}"
+
+    parts = []
+    add = parts.append
+
+    def stroke(d, colour, width=1.5, attrs=""):
+        add(f'<path d="{d}" fill="none" stroke="{colour}" stroke-width="{width}" {attrs}/>')
+
+    def arc(r, colour, width=1.5):
+        stroke(f'M{point(-32,r)} A{r},{r} 0 0 1 {point(32,r)}', colour, width)
+
+    def ray(a, start, stop, colour, width=1.5, attrs=""):
+        stroke(f'M{point(a,start)} L{point(a,stop)}', colour, width, attrs)
+
+    radii = (515, 567, 619)
+    for r in (125, 250, 375, *radii):
+        arc(r, GRID)
+    for a in range(-30, 31, 5):
+        if a in (-20, -10, 10, 20):
+            ray(a, 36, 658, "#657892", 2.5, 'stroke-dasharray="7 7"')
+        else:
+            ray(a, 36, 658, RULE if a == 0 else GRID)
+    for a in range(-32, 33):
+        major = a % 10 == 0
+        ray(a, 658, 678 if major else 672 if a % 5 == 0 else 665,
+            INK if major else "#8194aa", 2.5 if major else 1.5)
+        if major:
+            x, y = point(a, 704).split(",")
+            value = f"{a:+d}°".replace("-", "−") if a else "0°"
+            add(label(x, round(float(y)+10, 2), value, 25,
+                      INK if abs(a) in (10, 20) else MUTED, 600, "middle"))
+    arc(658, INK, 2)
+    marks = {}
+    dots = []
+    for trial in trials:
+        if trial.condition != "live":
+            continue
+        result = score(trial, Policy())
+        if result.first is None:
+            raise ValueError("Missing live proposal in reference data")
+        target = result.first
+        repeat = marks.get(trial.mark, 0)
+        radius = radii[repeat]
+        marks[trial.mark] = repeat + 1
+        ray(target, 38, radius, BLUE, 2, 'opacity="0.42"')
+        x, y = point(target, radius).split(",")
+        dots.append(f'<circle data-trial="{trial.index}" cx="{x}" cy="{y}" r="10" '
+                    f'fill="{BLUE}" stroke="white" stroke-width="3"><title>'
+                    f'Trial {trial.index} · speaker {trial.mark:+.0f}° · first target '
+                    f'{target:+.2f}°</title></circle>')
+    parts.extend(dots)
+    add(f'<circle cx="400" cy="706" r="36" stroke="{RULE}" stroke-width="2" fill="white"/>')
+    add(f'<circle cx="400" cy="706" r="29" fill="{INK}"/>')
+    add('<path d="M400 687 L413 719 L400 713 L387 719 Z" fill="white"/>')
+    for x in (316, 475):
+        stroke(f"M{x} 706h9", MUTED, 2)
+        stroke(f"M{x+4.5} 701.5v9", MUTED, 2)
+    return "\n".join(parts)
 
 
 def render(trials):
-    lines = ['<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1160" '
-             'viewBox="0 0 1600 1160" role="img" aria-labelledby="title desc">',
-             '<title id="title">When should Reachy Mini turn?</title>',
-             '<desc id="desc">Each mark represents one passive trial. Two and three matches '
-             'both retain twelve live proposals and reject all six controls.</desc>',
-             f'<rect width="1600" height="1160" fill="{BG}"/>']
-    add = lines.append
+    """A 1.91:1 landscape plate for the README and professional link previews."""
+    base = summary(score(t, Policy()) for t in trials)
+    parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1008" '
+             'viewBox="0 0 1920 1008" role="img" aria-labelledby="title desc">',
+             '<title id="title">Audio-visual attention on Reachy Mini</title>',
+             '<desc id="desc">Twelve proposed directions across four speaker positions. '
+             'Each ring separates a repeat. No false proposals in four playback trials '
+             'and two silent trials. No commands were sent to the robot.</desc>',
+             '<rect width="1920" height="1008" fill="white"/>']
+    add = parts.append
 
-    def text(x, y, s, size=26, colour=INK, weight=400, anchor="start"):
-        add(f'<text x="{x}" y="{y}" font-family="Arial, Helvetica, sans-serif" '
-            f'font-size="{size}" fill="{colour}" font-weight="{weight}" '
-            f'text-anchor="{anchor}">{escape(str(s))}</text>')
+    def rule(y, colour=RULE, width=2):
+        add(f'<path d="M82 {y}H1838" stroke="{colour}" stroke-width="{width}"/>')
 
-    def line(x1, y1, x2, y2, col=GRID, width=2):
-        add(f'<path d="M{x1} {y1} L{x2} {y2}" stroke="{col}" stroke-width="{width}"/>')
-
-    def dot(x, y, kind):
-        if kind == "hold":
-            add(f'<circle cx="{x}" cy="{y}" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>')
-        elif kind == "wrong":
-            for d in [-1, 1]:
-                line(x-11, y-11*d, x+11, y+11*d, RED, 6)
-        else:
-            add(f'<circle cx="{x}" cy="{y}" r="13" fill="{TEAL}"/>')
-
-    text(70, 67, "ROBOT PERCEPTION     /     REACHY MINI", 23, TEAL, 700)
-    text(1530, 67, "KATERYNA PAKHOMOVA     /     2026", 23, MUTED, 700, "end")
-    line(70, 92, 1530, 92, INK, 3)
-    text(68, 189, "When should Reachy Mini turn?", 82, INK, 700)
-    text(71, 249, "Offline study of software targets across 18 trials. No motor commands were sent.", 33)
-    for x, kind, label in [(86, "yes", "Correct direction"), (482, "wrong", "False turn proposal"),
-                           (907, "hold", "No proposal")]:
-        dot(x, 317, kind)
-        text(x+30, 326, label, 26, MUTED)
-    line(70, 359, 1530, 359)
-    for x, label in [(75, "Matches"), (367, "Live speech"), (934, "Silent"), (1080, "Phone"), (1340, "Median time")]:
-        text(x, 404, label, 29, INK, 700)
-    for x, label in [(75, "within 600 ms"), (367, "12 trials at four angles"),
-                      (934, "2 trials"), (1080, "4 opposite-side"), (1340, "to first proposal")]:
-        text(x, 442, label, 22, MUTED)
-    for hits in range(1, 6):
-        y = 507 + (hits-1)*84
-        outcomes = [score(t, Policy(hits)) for t in trials]
-        stats = summary(outcomes)
-        if hits == 3:
-            add(f'<rect x="56" y="{y-42}" width="1488" height="84" fill="#def0e9"/>')
-            text(148, y+9, "PRE-SET", 22, TEAL, 700)
-        line(70, y-42, 1530, y-42)
-        text(80, y+13, hits, 38, INK, 700)
-        if hits == 5:
-            text(148, y+9, "INFEASIBLE*", 22, MUTED, 700)
-        for j, o in enumerate(outcomes):
-            x = 380 + j*43 if j < 12 else (950 + (j-12)*47 if j < 14 else 1096 + (j-14)*48)
-            kind = "hold" if o.first is None else ("yes" if o.condition == "live" and
-                                                    not o.wrong_sign else "wrong")
-            dot(x, y, kind)
-        line(1048, y-18, 1048, y+18, "#a9b7b8")
-        ms = stats["median_ms"]
-        text(1498, y+11, "—" if ms is None else f"{ms/1000:.2f} s", 34, INK, 700, "end")
-    line(70, 885, 1530, 885, INK, 3)
-    audit = diagnostics(trials)
-    text(70, 948, "Three matches removed both false proposals in this replay.", 40, TEAL, 700)
-    pair = median(audit["paired"].values()) / 1000
-    text(70, 997, f"Two matches also retained all 12 live trials and proposed a median {pair:.2f} s earlier within trials.", 29)
-    text(70, 1054, f"* Five updates took at least {audit['min_span']:.1f} ms in live trials. The rule allowed only 600 ms.", 25, MUTED)
-    text(70, 1093, "Times start at the first observation and include responding live trials only. Each mark represents one trial.", 23, MUTED)
-    text(70, 1126, "One operator, one setup. Only the three-match rule at 10° was set before testing. Updates may reuse detections.", 23, MUTED)
-    return "\n".join(lines + ["</svg>", ""])
+    for i, h in enumerate([12, 28, 46, 26, 14]):
+        add(f'<rect x="{82+i*10}" y="{73-h/2}" width="6" height="{h}" fill="{BLUE}"/>')
+    add(label(150, 82, "ROBOTIC PERCEPTION", 25, BLUE, 700, spacing=3))
+    add(label(1838, 82, "Kateryna Pakhomova    /    2026", 28, MUTED, 400, "end"))
+    rule(120, INK, 2.5)
+    add(label(78, 248, "Audio-visual attention", 88, INK, 700, spacing=-3.2))
+    add(label(78, 347, "on Reachy Mini", 88, INK, 700, spacing=-3.2))
+    for i, s in enumerate([
+            "The software proposed a turn only when the",
+            "estimated sound direction aligned with a face",
+            "three times within 600 milliseconds."]):
+        add(label(83, 432+i*49, s, 36, MUTED))
+    add(f'<path d="M82 595H976" stroke="{RULE}" stroke-width="2"/>')
+    for x, value, title, note in [
+            (82, f"{base['live']-base['wrong_trials']}/12", "Live speech", "Correct direction"),
+            (434, f"{base['phone']}/4", "Phone playback", "False proposals"),
+            (755, f"{base['silent']}/2", "Silence", "False proposals")]:
+        add(label(x, 661, title, 29, INK, 600))
+        add(label(x-3, 758, value, 84, BLUE, 700, spacing=-3))
+        add(label(x, 810, note, 27, MUTED))
+    add('<g transform="translate(1095 168) scale(.87)">')
+    add(bearing_plot(trials))
+    add('</g>')
+    add(f'<path d="M1114 855h48" stroke="#657892" stroke-width="3" stroke-dasharray="8 6"/>')
+    add(label(1175, 864, "Speaker position", 25, MUTED))
+    add(f'<circle cx="1451" cy="855" r="9" fill="{BLUE}"/>')
+    add(label(1473, 864, "First proposed direction", 25, MUTED))
+    rule(905)
+    add(label(82, 965, "Offline replay   /   18 trials   /   One operator   /   No motor commands", 27, MUTED))
+    add(label(1838, 965, f"Maximum software target error   {base['max_error_deg']:.2f}°",
+              27, INK, 600, "end"))
+    return "\n".join(parts + ["</svg>", ""])
 
 
 if __name__ == "__main__":
-    (ROOT / "results" / "attention.svg").write_text(render(load()), encoding="utf-8")
+    from study import load
+    (ROOT / "results/attention.svg").write_text(render(load()), encoding="utf-8", newline="\n")

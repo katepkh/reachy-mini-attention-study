@@ -1,22 +1,22 @@
-# When should Reachy Mini turn?
+# Audio-visual attention on Reachy Mini
 
-**Audio-visual perception · Offline decision study · Kateryna Pakhomova**
+**Kateryna Pakhomova · Offline perception study · 2026**
 
-A person stands silently on the right. A phone plays speech on the left. Should the robot turn towards the person?
+Can a robot avoid turning towards a silent person when a phone plays speech across the room? I tested a rule that required the estimated sound direction to agree with a visible face three times within 600 milliseconds.
 
-In **trial 16**, a single moment of agreement between sound and face direction would have produced a **+17.36°** target. The rule set before testing required three matching updates within 600 ms. It withheld the turn. With speech flags valid for 800 ms, the three-match rule avoided both false proposals seen with one match and still proposed a turn in every live speech trial.
-
-| Live speech, correct direction | Opposite-side playback, false proposals | Silence, false proposals | Motor commands |
-|:---:|:---:|:---:|:---:|
-| **12/12** | **0/4** | **0/2** | **0** |
-
-The largest software target error was **2.65°** against a marked position. The robot stayed still. Three updates could reuse a face detection. This tests spatial agreement with one operator in one setup. It cannot identify the speaker.
-
-**Recommendation.** Keep three matches as the benchmark. Two matches proposed sooner in all 12 live trials, with a median paired saving of 0.20 s. Test that advantage on fresh recordings before changing the rule. Keep the separate physical demonstration paused until motion checks reliably meet the timing and angle criteria.
+**The software proposed the correct direction in all 12 live speech trials.** It proposed no turns in four opposite-side playback trials or two silent trials. The robot received no motor commands.
 
 [**Explore the trials**](https://katepkh.github.io/reachy-mini-attention-study/) · [Methods and comparisons](METHODS.md) · [Data provenance](PROVENANCE.md) · [Decision logic](attention.py)
 
-![One match triggered a false proposal during silence and another during phone playback. Two and three matches preserved live coverage with neither false proposal.](results/attention.svg)
+![First software targets in 12 live trials at four marked speaker positions. The largest error across all proposed live targets was 2.65°.](results/attention.svg)
+
+## Why require repeated agreement?
+
+In **trial 16**, a phone played speech on the left. For one update, the estimated sound direction aligned with a silent person on the right. A rule accepting one match would have proposed a turn 17.36° to the right, towards that person. By the next update, the last speech signal was too old to count.
+
+The three-match rule was set before testing. In a retrospective comparison, accepting one match produced false proposals in trial 16 and a silent trial. Requiring two matches avoided both and gave earlier proposals in all 12 live trials, with a median paired saving of 0.20 s. When I extended the speech signal’s validity from 800 to 900 ms, both false proposals returned under the two-match rule.
+
+**Decision.** Keep three matches as the benchmark and test the faster alternative on fresh recordings. Multiple updates can reuse one face detection. This study measured directional agreement with one operator in one setting and cannot establish who spoke.
 
 Of 21 attempts, 18 met the protocol. All three exclusions were playback attempts, leaving **four of seven** for scoring. The [redacted ledger](data/attempt_ledger.csv) records each disposition.
 

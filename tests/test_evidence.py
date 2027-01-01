@@ -2,6 +2,7 @@ import hashlib
 import json
 import unittest
 from dataclasses import replace
+from math import atan2, degrees
 from unittest.mock import patch
 from xml.etree import ElementTree
 
@@ -120,6 +121,23 @@ class EvidenceTests(unittest.TestCase):
             self.assertEqual([round(s.ms-last) for s in trial.rows[start:start+2]], ages)
             if index == 16:
                 self.assertEqual(round(proposal.first, 2), 17.36)
+
+    def test_plotted_angles_match_first_live_targets(self):
+        svg = ElementTree.fromstring(figure.render(self.trials))
+        dots = [node for node in svg.iter() if "data-trial" in node.attrib]
+        expected = {t.index: score(t, Policy()).first for t in self.trials
+                    if t.condition == "live"}
+        self.assertCountEqual([int(dot.get("data-trial")) for dot in dots], list(expected))
+        for dot in dots:
+            angle = degrees(atan2(float(dot.get("cx")) - 400, 706 - float(dot.get("cy"))))
+            self.assertAlmostEqual(angle, expected[int(dot.get("data-trial"))], delta=0.002)
+
+    def test_shared_graphics(self):
+        page = explorer.render(self.trials)
+        self.assertNotIn("__BEARINGS__", page)
+        self.assertIn(figure.bearing_plot(self.trials), page)
+        self.assertEqual((ROOT / "results/attention.png").read_bytes(),
+                         (ROOT / "docs/attention.png").read_bytes())
 
     def test_generated_assets(self):
         svg = figure.render(self.trials)

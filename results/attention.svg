@@ -1,149 +1,160 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1160" viewBox="0 0 1600 1160" role="img" aria-labelledby="title desc">
-<title id="title">When should Reachy Mini turn?</title>
-<desc id="desc">Each mark represents one passive trial. Two and three matches both retain twelve live proposals and reject all six controls.</desc>
-<rect width="1600" height="1160" fill="#fafaf7"/>
-<text x="70" y="67" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#007567" font-weight="700" text-anchor="start">ROBOT PERCEPTION     /     REACHY MINI</text>
-<text x="1530" y="67" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#465e65" font-weight="700" text-anchor="end">KATERYNA PAKHOMOVA     /     2026</text>
-<path d="M70 92 L1530 92" stroke="#102d36" stroke-width="3"/>
-<text x="68" y="189" font-family="Arial, Helvetica, sans-serif" font-size="82" fill="#102d36" font-weight="700" text-anchor="start">When should Reachy Mini turn?</text>
-<text x="71" y="249" font-family="Arial, Helvetica, sans-serif" font-size="33" fill="#102d36" font-weight="400" text-anchor="start">Offline study of software targets across 18 trials. No motor commands were sent.</text>
-<circle cx="86" cy="317" r="13" fill="#007567"/>
-<text x="116" y="326" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#465e65" font-weight="400" text-anchor="start">Correct direction</text>
-<path d="M471 328 L493 306" stroke="#ba411e" stroke-width="6"/>
-<path d="M471 306 L493 328" stroke="#ba411e" stroke-width="6"/>
-<text x="512" y="326" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#465e65" font-weight="400" text-anchor="start">False turn proposal</text>
-<circle cx="907" cy="317" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<text x="937" y="326" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#465e65" font-weight="400" text-anchor="start">No proposal</text>
-<path d="M70 359 L1530 359" stroke="#cbd6d4" stroke-width="2"/>
-<text x="75" y="404" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#102d36" font-weight="700" text-anchor="start">Matches</text>
-<text x="367" y="404" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#102d36" font-weight="700" text-anchor="start">Live speech</text>
-<text x="934" y="404" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#102d36" font-weight="700" text-anchor="start">Silent</text>
-<text x="1080" y="404" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#102d36" font-weight="700" text-anchor="start">Phone</text>
-<text x="1340" y="404" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#102d36" font-weight="700" text-anchor="start">Median time</text>
-<text x="75" y="442" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#465e65" font-weight="400" text-anchor="start">within 600 ms</text>
-<text x="367" y="442" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#465e65" font-weight="400" text-anchor="start">12 trials at four angles</text>
-<text x="934" y="442" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#465e65" font-weight="400" text-anchor="start">2 trials</text>
-<text x="1080" y="442" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#465e65" font-weight="400" text-anchor="start">4 opposite-side</text>
-<text x="1340" y="442" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#465e65" font-weight="400" text-anchor="start">to first proposal</text>
-<path d="M70 465 L1530 465" stroke="#cbd6d4" stroke-width="2"/>
-<text x="80" y="520" font-family="Arial, Helvetica, sans-serif" font-size="38" fill="#102d36" font-weight="700" text-anchor="start">1</text>
-<circle cx="380" cy="507" r="13" fill="#007567"/>
-<circle cx="423" cy="507" r="13" fill="#007567"/>
-<circle cx="466" cy="507" r="13" fill="#007567"/>
-<circle cx="509" cy="507" r="13" fill="#007567"/>
-<circle cx="552" cy="507" r="13" fill="#007567"/>
-<circle cx="595" cy="507" r="13" fill="#007567"/>
-<circle cx="638" cy="507" r="13" fill="#007567"/>
-<circle cx="681" cy="507" r="13" fill="#007567"/>
-<circle cx="724" cy="507" r="13" fill="#007567"/>
-<circle cx="767" cy="507" r="13" fill="#007567"/>
-<circle cx="810" cy="507" r="13" fill="#007567"/>
-<circle cx="853" cy="507" r="13" fill="#007567"/>
-<circle cx="950" cy="507" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<path d="M986 518 L1008 496" stroke="#ba411e" stroke-width="6"/>
-<path d="M986 496 L1008 518" stroke="#ba411e" stroke-width="6"/>
-<circle cx="1096" cy="507" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<path d="M1133 518 L1155 496" stroke="#ba411e" stroke-width="6"/>
-<path d="M1133 496 L1155 518" stroke="#ba411e" stroke-width="6"/>
-<circle cx="1192" cy="507" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="1240" cy="507" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<path d="M1048 489 L1048 525" stroke="#a9b7b8" stroke-width="2"/>
-<text x="1498" y="518" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#102d36" font-weight="700" text-anchor="end">2.24 s</text>
-<path d="M70 549 L1530 549" stroke="#cbd6d4" stroke-width="2"/>
-<text x="80" y="604" font-family="Arial, Helvetica, sans-serif" font-size="38" fill="#102d36" font-weight="700" text-anchor="start">2</text>
-<circle cx="380" cy="591" r="13" fill="#007567"/>
-<circle cx="423" cy="591" r="13" fill="#007567"/>
-<circle cx="466" cy="591" r="13" fill="#007567"/>
-<circle cx="509" cy="591" r="13" fill="#007567"/>
-<circle cx="552" cy="591" r="13" fill="#007567"/>
-<circle cx="595" cy="591" r="13" fill="#007567"/>
-<circle cx="638" cy="591" r="13" fill="#007567"/>
-<circle cx="681" cy="591" r="13" fill="#007567"/>
-<circle cx="724" cy="591" r="13" fill="#007567"/>
-<circle cx="767" cy="591" r="13" fill="#007567"/>
-<circle cx="810" cy="591" r="13" fill="#007567"/>
-<circle cx="853" cy="591" r="13" fill="#007567"/>
-<circle cx="950" cy="591" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="997" cy="591" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="1096" cy="591" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="1144" cy="591" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="1192" cy="591" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="1240" cy="591" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<path d="M1048 573 L1048 609" stroke="#a9b7b8" stroke-width="2"/>
-<text x="1498" y="602" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#102d36" font-weight="700" text-anchor="end">2.40 s</text>
-<rect x="56" y="633" width="1488" height="84" fill="#def0e9"/>
-<text x="148" y="684" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#007567" font-weight="700" text-anchor="start">PRE-SET</text>
-<path d="M70 633 L1530 633" stroke="#cbd6d4" stroke-width="2"/>
-<text x="80" y="688" font-family="Arial, Helvetica, sans-serif" font-size="38" fill="#102d36" font-weight="700" text-anchor="start">3</text>
-<circle cx="380" cy="675" r="13" fill="#007567"/>
-<circle cx="423" cy="675" r="13" fill="#007567"/>
-<circle cx="466" cy="675" r="13" fill="#007567"/>
-<circle cx="509" cy="675" r="13" fill="#007567"/>
-<circle cx="552" cy="675" r="13" fill="#007567"/>
-<circle cx="595" cy="675" r="13" fill="#007567"/>
-<circle cx="638" cy="675" r="13" fill="#007567"/>
-<circle cx="681" cy="675" r="13" fill="#007567"/>
-<circle cx="724" cy="675" r="13" fill="#007567"/>
-<circle cx="767" cy="675" r="13" fill="#007567"/>
-<circle cx="810" cy="675" r="13" fill="#007567"/>
-<circle cx="853" cy="675" r="13" fill="#007567"/>
-<circle cx="950" cy="675" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="997" cy="675" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="1096" cy="675" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="1144" cy="675" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="1192" cy="675" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="1240" cy="675" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<path d="M1048 657 L1048 693" stroke="#a9b7b8" stroke-width="2"/>
-<text x="1498" y="686" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#102d36" font-weight="700" text-anchor="end">3.03 s</text>
-<path d="M70 717 L1530 717" stroke="#cbd6d4" stroke-width="2"/>
-<text x="80" y="772" font-family="Arial, Helvetica, sans-serif" font-size="38" fill="#102d36" font-weight="700" text-anchor="start">4</text>
-<circle cx="380" cy="759" r="13" fill="#007567"/>
-<circle cx="423" cy="759" r="13" fill="#007567"/>
-<circle cx="466" cy="759" r="13" fill="#007567"/>
-<circle cx="509" cy="759" r="13" fill="#007567"/>
-<circle cx="552" cy="759" r="13" fill="#007567"/>
-<circle cx="595" cy="759" r="13" fill="#007567"/>
-<circle cx="638" cy="759" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="681" cy="759" r="13" fill="#007567"/>
-<circle cx="724" cy="759" r="13" fill="#007567"/>
-<circle cx="767" cy="759" r="13" fill="#007567"/>
-<circle cx="810" cy="759" r="13" fill="#007567"/>
-<circle cx="853" cy="759" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="950" cy="759" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="997" cy="759" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="1096" cy="759" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="1144" cy="759" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="1192" cy="759" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="1240" cy="759" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<path d="M1048 741 L1048 777" stroke="#a9b7b8" stroke-width="2"/>
-<text x="1498" y="770" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#102d36" font-weight="700" text-anchor="end">3.33 s</text>
-<path d="M70 801 L1530 801" stroke="#cbd6d4" stroke-width="2"/>
-<text x="80" y="856" font-family="Arial, Helvetica, sans-serif" font-size="38" fill="#102d36" font-weight="700" text-anchor="start">5</text>
-<text x="148" y="852" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#465e65" font-weight="700" text-anchor="start">INFEASIBLE*</text>
-<circle cx="380" cy="843" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="423" cy="843" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="466" cy="843" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="509" cy="843" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="552" cy="843" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="595" cy="843" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="638" cy="843" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="681" cy="843" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="724" cy="843" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="767" cy="843" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="810" cy="843" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="853" cy="843" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="950" cy="843" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="997" cy="843" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="1096" cy="843" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="1144" cy="843" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="1192" cy="843" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<circle cx="1240" cy="843" r="12" fill="none" stroke="#83969c" stroke-width="2.5"/>
-<path d="M1048 825 L1048 861" stroke="#a9b7b8" stroke-width="2"/>
-<text x="1498" y="854" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#102d36" font-weight="700" text-anchor="end">—</text>
-<path d="M70 885 L1530 885" stroke="#102d36" stroke-width="3"/>
-<text x="70" y="948" font-family="Arial, Helvetica, sans-serif" font-size="40" fill="#007567" font-weight="700" text-anchor="start">Three matches removed both false proposals in this replay.</text>
-<text x="70" y="997" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#102d36" font-weight="400" text-anchor="start">Two matches also retained all 12 live trials and proposed a median 0.20 s earlier within trials.</text>
-<text x="70" y="1054" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#465e65" font-weight="400" text-anchor="start">* Five updates took at least 629.9 ms in live trials. The rule allowed only 600 ms.</text>
-<text x="70" y="1093" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#465e65" font-weight="400" text-anchor="start">Times start at the first observation and include responding live trials only. Each mark represents one trial.</text>
-<text x="70" y="1126" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#465e65" font-weight="400" text-anchor="start">One operator, one setup. Only the three-match rule at 10° was set before testing. Updates may reuse detections.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1008" viewBox="0 0 1920 1008" role="img" aria-labelledby="title desc">
+<title id="title">Audio-visual attention on Reachy Mini</title>
+<desc id="desc">Twelve proposed directions across four speaker positions. Each ring separates a repeat. No false proposals in four playback trials and two silent trials. No commands were sent to the robot.</desc>
+<rect width="1920" height="1008" fill="white"/>
+<rect x="82" y="67.0" width="6" height="12" fill="#144fd0"/>
+<rect x="92" y="59.0" width="6" height="28" fill="#144fd0"/>
+<rect x="102" y="50.0" width="6" height="46" fill="#144fd0"/>
+<rect x="112" y="60.0" width="6" height="26" fill="#144fd0"/>
+<rect x="122" y="66.0" width="6" height="14" fill="#144fd0"/>
+<text x="150" y="82" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#144fd0" text-anchor="start" letter-spacing="3">ROBOTIC PERCEPTION</text>
+<text x="1838" y="82" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="400" fill="#465a72" text-anchor="end" letter-spacing="0">Kateryna Pakhomova    /    2026</text>
+<path d="M82 120H1838" stroke="#11243b" stroke-width="2.5"/>
+<text x="78" y="248" font-family="Arial, Helvetica, sans-serif" font-size="88" font-weight="700" fill="#11243b" text-anchor="start" letter-spacing="-3.2">Audio-visual attention</text>
+<text x="78" y="347" font-family="Arial, Helvetica, sans-serif" font-size="88" font-weight="700" fill="#11243b" text-anchor="start" letter-spacing="-3.2">on Reachy Mini</text>
+<text x="83" y="432" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="400" fill="#465a72" text-anchor="start" letter-spacing="0">The software proposed a turn only when the</text>
+<text x="83" y="481" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="400" fill="#465a72" text-anchor="start" letter-spacing="0">estimated sound direction aligned with a face</text>
+<text x="83" y="530" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="400" fill="#465a72" text-anchor="start" letter-spacing="0">three times within 600 milliseconds.</text>
+<path d="M82 595H976" stroke="#b8c7d8" stroke-width="2"/>
+<text x="82" y="661" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="600" fill="#11243b" text-anchor="start" letter-spacing="0">Live speech</text>
+<text x="79" y="758" font-family="Arial, Helvetica, sans-serif" font-size="84" font-weight="700" fill="#144fd0" text-anchor="start" letter-spacing="-3">12/12</text>
+<text x="82" y="810" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="400" fill="#465a72" text-anchor="start" letter-spacing="0">Correct direction</text>
+<text x="434" y="661" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="600" fill="#11243b" text-anchor="start" letter-spacing="0">Phone playback</text>
+<text x="431" y="758" font-family="Arial, Helvetica, sans-serif" font-size="84" font-weight="700" fill="#144fd0" text-anchor="start" letter-spacing="-3">0/4</text>
+<text x="434" y="810" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="400" fill="#465a72" text-anchor="start" letter-spacing="0">False proposals</text>
+<text x="755" y="661" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="600" fill="#11243b" text-anchor="start" letter-spacing="0">Silence</text>
+<text x="752" y="758" font-family="Arial, Helvetica, sans-serif" font-size="84" font-weight="700" fill="#144fd0" text-anchor="start" letter-spacing="-3">0/2</text>
+<text x="755" y="810" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="400" fill="#465a72" text-anchor="start" letter-spacing="0">False proposals</text>
+<g transform="translate(1095 168) scale(.87)">
+<path d="M333.76,599.99 A125,125 0 0 1 466.24,599.99" fill="none" stroke="#d5e0ec" stroke-width="1.5" />
+<path d="M267.52,493.99 A250,250 0 0 1 532.48,493.99" fill="none" stroke="#d5e0ec" stroke-width="1.5" />
+<path d="M201.28,387.98 A375,375 0 0 1 598.72,387.98" fill="none" stroke="#d5e0ec" stroke-width="1.5" />
+<path d="M127.09,269.26 A515,515 0 0 1 672.91,269.26" fill="none" stroke="#d5e0ec" stroke-width="1.5" />
+<path d="M99.54,225.16 A567,567 0 0 1 700.46,225.16" fill="none" stroke="#d5e0ec" stroke-width="1.5" />
+<path d="M71.98,181.06 A619,619 0 0 1 728.02,181.06" fill="none" stroke="#d5e0ec" stroke-width="1.5" />
+<path d="M382.00,674.82 L71.00,136.16" fill="none" stroke="#d5e0ec" stroke-width="1.5" />
+<path d="M384.79,673.37 L121.92,109.65" fill="none" stroke="#d5e0ec" stroke-width="1.5" />
+<path d="M387.69,672.17 L174.95,87.68" fill="none" stroke="#657892" stroke-width="2.5" stroke-dasharray="7 7"/>
+<path d="M390.68,671.23 L229.70,70.42" fill="none" stroke="#d5e0ec" stroke-width="1.5" />
+<path d="M393.75,670.55 L285.74,58.00" fill="none" stroke="#657892" stroke-width="2.5" stroke-dasharray="7 7"/>
+<path d="M396.86,670.14 L342.65,50.50" fill="none" stroke="#d5e0ec" stroke-width="1.5" />
+<path d="M400.00,670.00 L400.00,48.00" fill="none" stroke="#b8c7d8" stroke-width="1.5" />
+<path d="M403.14,670.14 L457.35,50.50" fill="none" stroke="#d5e0ec" stroke-width="1.5" />
+<path d="M406.25,670.55 L514.26,58.00" fill="none" stroke="#657892" stroke-width="2.5" stroke-dasharray="7 7"/>
+<path d="M409.32,671.23 L570.30,70.42" fill="none" stroke="#d5e0ec" stroke-width="1.5" />
+<path d="M412.31,672.17 L625.05,87.68" fill="none" stroke="#657892" stroke-width="2.5" stroke-dasharray="7 7"/>
+<path d="M415.21,673.37 L678.08,109.65" fill="none" stroke="#d5e0ec" stroke-width="1.5" />
+<path d="M418.00,674.82 L729.00,136.16" fill="none" stroke="#d5e0ec" stroke-width="1.5" />
+<path d="M51.31,147.98 L47.60,142.05" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M61.10,141.98 L57.50,135.98" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M71.00,136.16 L61.00,118.83" fill="none" stroke="#11243b" stroke-width="2.5" />
+<text x="48.00" y="106.32" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="#465a72" text-anchor="middle" letter-spacing="0">−30°</text>
+<path d="M81.00,130.50 L77.60,124.38" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M91.09,125.02 L87.80,118.84" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M101.27,119.72 L98.10,113.48" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M111.55,114.59 L108.48,108.30" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M121.92,109.65 L116.00,96.96" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M132.37,104.89 L129.52,98.49" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M142.90,100.31 L140.16,93.86" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M153.51,95.91 L150.89,89.42" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M164.19,91.70 L161.69,85.17" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M174.95,87.68 L168.11,68.89" fill="none" stroke="#11243b" stroke-width="2.5" />
+<text x="159.22" y="54.46" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="#11243b" text-anchor="middle" letter-spacing="0">−20°</text>
+<path d="M185.78,83.85 L183.50,77.23" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M196.67,80.20 L194.50,73.55" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M207.62,76.75 L205.57,70.06" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M218.63,73.49 L216.70,66.76" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M229.70,70.42 L226.07,56.90" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M240.82,67.55 L239.12,60.75" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M251.98,64.86 L250.41,58.04" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M263.19,62.38 L261.74,55.53" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M274.45,60.09 L273.11,53.22" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M285.74,58.00 L282.27,38.30" fill="none" stroke="#11243b" stroke-width="2.5" />
+<text x="277.75" y="22.7" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="#11243b" text-anchor="middle" letter-spacing="0">−10°</text>
+<path d="M297.07,56.10 L295.97,49.19" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M308.42,54.40 L307.45,47.47" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M319.81,52.90 L318.96,45.96" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M331.22,51.60 L330.49,44.64" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M342.65,50.50 L341.43,36.56" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M354.10,49.60 L353.61,42.62" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M365.56,48.90 L365.20,41.91" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M377.04,48.40 L376.79,41.41" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M388.52,48.10 L388.39,41.10" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M400.00,48.00 L400.00,28.00" fill="none" stroke="#11243b" stroke-width="2.5" />
+<text x="400.00" y="12.0" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="#465a72" text-anchor="middle" letter-spacing="0">0°</text>
+<path d="M411.48,48.10 L411.61,41.10" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M422.96,48.40 L423.21,41.41" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M434.44,48.90 L434.80,41.91" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M445.90,49.60 L446.39,42.62" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M457.35,50.50 L458.57,36.56" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M468.78,51.60 L469.51,44.64" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M480.19,52.90 L481.04,45.96" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M491.58,54.40 L492.55,47.47" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M502.93,56.10 L504.03,49.19" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M514.26,58.00 L517.73,38.30" fill="none" stroke="#11243b" stroke-width="2.5" />
+<text x="522.25" y="22.7" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="#11243b" text-anchor="middle" letter-spacing="0">+10°</text>
+<path d="M525.55,60.09 L526.89,53.22" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M536.81,62.38 L538.26,55.53" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M548.02,64.86 L549.59,58.04" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M559.18,67.55 L560.88,60.75" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M570.30,70.42 L573.93,56.90" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M581.37,73.49 L583.30,66.76" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M592.38,76.75 L594.43,70.06" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M603.33,80.20 L605.50,73.55" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M614.22,83.85 L616.50,77.23" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M625.05,87.68 L631.89,68.89" fill="none" stroke="#11243b" stroke-width="2.5" />
+<text x="640.78" y="54.46" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="#11243b" text-anchor="middle" letter-spacing="0">+20°</text>
+<path d="M635.81,91.70 L638.31,85.17" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M646.49,95.91 L649.11,89.42" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M657.10,100.31 L659.84,93.86" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M667.63,104.89 L670.48,98.49" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M678.08,109.65 L684.00,96.96" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M688.45,114.59 L691.52,108.30" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M698.73,119.72 L701.90,113.48" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M708.91,125.02 L712.20,118.84" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M719.00,130.50 L722.40,124.38" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M729.00,136.16 L739.00,118.83" fill="none" stroke="#11243b" stroke-width="2.5" />
+<text x="752.00" y="106.32" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="#465a72" text-anchor="middle" letter-spacing="0">+30°</text>
+<path d="M738.90,141.98 L742.50,135.98" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M748.69,147.98 L752.40,142.05" fill="none" stroke="#8194aa" stroke-width="1.5" />
+<path d="M51.31,147.98 A658,658 0 0 1 748.69,147.98" fill="none" stroke="#11243b" stroke-width="2" />
+<path d="M387.30,670.19 L227.88,220.61" fill="none" stroke="#144fd0" stroke-width="2" opacity="0.42"/>
+<path d="M392.57,668.73 L299.33,200.93" fill="none" stroke="#144fd0" stroke-width="2" opacity="0.42"/>
+<path d="M407.30,668.71 L498.99,200.60" fill="none" stroke="#144fd0" stroke-width="2" opacity="0.42"/>
+<path d="M412.22,670.02 L565.65,218.37" fill="none" stroke="#144fd0" stroke-width="2" opacity="0.42"/>
+<path d="M387.91,669.97 L219.66,168.44" fill="none" stroke="#144fd0" stroke-width="2" opacity="0.42"/>
+<path d="M393.76,668.52 L306.88,146.70" fill="none" stroke="#144fd0" stroke-width="2" opacity="0.42"/>
+<path d="M407.66,668.78 L514.36,150.65" fill="none" stroke="#144fd0" stroke-width="2" opacity="0.42"/>
+<path d="M411.40,669.75 L570.16,165.14" fill="none" stroke="#144fd0" stroke-width="2" opacity="0.42"/>
+<path d="M387.83,670.00 L201.69,119.63" fill="none" stroke="#144fd0" stroke-width="2" opacity="0.42"/>
+<path d="M393.37,668.58 L292.06,96.48" fill="none" stroke="#144fd0" stroke-width="2" opacity="0.42"/>
+<path d="M408.22,668.90 L533.88,101.65" fill="none" stroke="#144fd0" stroke-width="2" opacity="0.42"/>
+<path d="M412.90,670.26 L610.17,123.77" fill="none" stroke="#144fd0" stroke-width="2" opacity="0.42"/>
+<circle data-trial="1" cx="227.88" cy="220.61" r="10" fill="#144fd0" stroke="white" stroke-width="3"><title>Trial 1 · speaker -20° · first target -19.52°</title></circle>
+<circle data-trial="2" cx="299.33" cy="200.93" r="10" fill="#144fd0" stroke="white" stroke-width="3"><title>Trial 2 · speaker -10° · first target -11.27°</title></circle>
+<circle data-trial="3" cx="498.99" cy="200.60" r="10" fill="#144fd0" stroke="white" stroke-width="3"><title>Trial 3 · speaker +10° · first target +11.08°</title></circle>
+<circle data-trial="4" cx="565.65" cy="218.37" r="10" fill="#144fd0" stroke="white" stroke-width="3"><title>Trial 4 · speaker +20° · first target +18.76°</title></circle>
+<circle data-trial="5" cx="219.66" cy="168.44" r="10" fill="#144fd0" stroke="white" stroke-width="3"><title>Trial 5 · speaker -20° · first target -18.55°</title></circle>
+<circle data-trial="6" cx="306.88" cy="146.70" r="10" fill="#144fd0" stroke="white" stroke-width="3"><title>Trial 6 · speaker -10° · first target -9.45°</title></circle>
+<circle data-trial="7" cx="514.36" cy="150.65" r="10" fill="#144fd0" stroke="white" stroke-width="3"><title>Trial 7 · speaker +10° · first target +11.64°</title></circle>
+<circle data-trial="8" cx="570.16" cy="165.14" r="10" fill="#144fd0" stroke="white" stroke-width="3"><title>Trial 8 · speaker +20° · first target +17.46°</title></circle>
+<circle data-trial="9" cx="201.69" cy="119.63" r="10" fill="#144fd0" stroke="white" stroke-width="3"><title>Trial 9 · speaker -20° · first target -18.69°</title></circle>
+<circle data-trial="10" cx="292.06" cy="96.48" r="10" fill="#144fd0" stroke="white" stroke-width="3"><title>Trial 10 · speaker -10° · first target -10.04°</title></circle>
+<circle data-trial="11" cx="533.88" cy="101.65" r="10" fill="#144fd0" stroke="white" stroke-width="3"><title>Trial 11 · speaker +10° · first target +12.49°</title></circle>
+<circle data-trial="12" cx="610.17" cy="123.77" r="10" fill="#144fd0" stroke="white" stroke-width="3"><title>Trial 12 · speaker +20° · first target +19.85°</title></circle>
+<circle cx="400" cy="706" r="36" stroke="#b8c7d8" stroke-width="2" fill="white"/>
+<circle cx="400" cy="706" r="29" fill="#11243b"/>
+<path d="M400 687 L413 719 L400 713 L387 719 Z" fill="white"/>
+<path d="M316 706h9" fill="none" stroke="#465a72" stroke-width="2" />
+<path d="M320.5 701.5v9" fill="none" stroke="#465a72" stroke-width="2" />
+<path d="M475 706h9" fill="none" stroke="#465a72" stroke-width="2" />
+<path d="M479.5 701.5v9" fill="none" stroke="#465a72" stroke-width="2" />
+</g>
+<path d="M1114 855h48" stroke="#657892" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="1175" y="864" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400" fill="#465a72" text-anchor="start" letter-spacing="0">Speaker position</text>
+<circle cx="1451" cy="855" r="9" fill="#144fd0"/>
+<text x="1473" y="864" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400" fill="#465a72" text-anchor="start" letter-spacing="0">First proposed direction</text>
+<path d="M82 905H1838" stroke="#b8c7d8" stroke-width="2"/>
+<text x="82" y="965" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="400" fill="#465a72" text-anchor="start" letter-spacing="0">Offline replay   /   18 trials   /   One operator   /   No motor commands</text>
+<text x="1838" y="965" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="600" fill="#11243b" text-anchor="end" letter-spacing="0">Maximum software target error   2.65°</text>
 </svg>

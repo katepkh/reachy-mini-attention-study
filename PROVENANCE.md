@@ -28,8 +28,10 @@ python explorer.py
 python -m unittest discover -s tests -v
 ```
 
+The plot shows the first proposed direction in each live trial. The three radii separate repeats at each marked position and carry no distance information. Maximum error includes every live proposal.
+
 The generated SVG and the two identical HTML files are checked in CI. The same standalone HTML works offline in `results/explore.html` and on GitHub Pages in `docs/index.html`. Only the latter folder is used for the site. The PNG is a sharing copy. To render it with Node.js and sharp 0.35.5 available, run the following from the repository root. Font rendering can vary by platform.
 
 ```bash
-node -e "require('sharp')('results/attention.svg').png().toFile('results/attention.png')"
+node -e "require('sharp')('results/attention.svg').png({compressionLevel:9}).toFile('results/attention.png').then(()=>require('fs').copyFileSync('results/attention.png','docs/attention.png'))"
 ```
