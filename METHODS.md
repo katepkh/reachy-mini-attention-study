@@ -96,6 +96,27 @@ The audio baseline made four wrong-direction proposals across trials 1, 5 and 10
 
 Disabling the speech check left coverage and control rejection unchanged but brought first proposals forward on trials 3, 4, 7, 11 and 12 by up to 2.61 s. These data cannot resolve the value of the check in other environments.
 
+## Speech timing and repeated agreement
+
+How long should an earlier speech flag count as evidence? This retrospective check varies that lifetime and the number of required matches together. The match window stays at 600 ms and the angular tolerance at 10°. Each cell counts **control trials with a false proposal out of six**. All nine settings below proposed in all 12 live trials with no wrong-direction proposals.
+
+| Speech flag lifetime | One match | Two matches | Three matches |
+|:--|--:|--:|--:|
+| 600 ms | 0 | 0 | 0 |
+| 800 ms (original lifetime) | 2 | 0 | **0 (pre-set)** |
+| 900 ms | 2 | 2 | 0 |
+
+The two affected controls were silence in trial 14 and opposite-side playback in trial 16. In each case the detector had flagged speech earlier. The following ages are measured from that flag. The first update met the one-match rule at the original 800 ms lifetime. At the next update the geometry still agreed, but the flag was too old.
+
+| Trial | First eligible match for the one-match proposal | Age of flag | Next update | Age of flag |
+|:--|--:|--:|--:|--:|
+| 14 | 8.783 s | 639 ms | 9.003 s | 859 ms |
+| 16 | 10.942 s | 789 ms | 11.029 s | 875 ms |
+
+At 600 ms both initial flags were already too old. At 900 ms both second matches were eligible. The result depends on both settings. A positive detector flag alone cannot establish who spoke or what caused the flag.
+
+Run `python study.py --speech-sensitivity` to inspect all 21 combinations, including cases with missed live trials. Seven settings overlap the 63 archived comparisons and 14 are additional. This analysis used the same trials after inspecting the outcomes. It cannot establish an optimal setting or provide independent validation.
+
 ## Timing
 
 The clock starts at the first observation and includes waiting before speech. Two matches led three on all 12 live trials. The median of the 12 paired differences is 0.20 s. Subtracting the two group medians gives 0.63 s, a different statistic.
@@ -125,4 +146,4 @@ Timing uses the first recorded observation as zero. For the pre-set rule the liv
 
 Run `python -m unittest discover -s tests -v` from the root. The tests compare individual directions, decisions, time to first proposal and maximum error with the accepted trial log. They also verify five metrics across all 63 archived rows. Rounded individual values use a tolerance of 0.000001 seconds or degrees and comparisons use 0.00001 milliseconds or degrees.
 
-Run `python figure.py` and `python explorer.py` to rebuild the SVG and local HTML explorer. The PNG is a pre-rendered copy of the SVG for sharing. The HTML contains derived replay results for 25 combinations and runs entirely in the browser. The Python code performs the actual replay.
+Run `python figure.py` and `python explorer.py` to rebuild the SVG and local HTML explorer. The PNG is a pre-rendered copy of the SVG for sharing. The HTML contains derived replay results for 25 combinations and three fixed alternatives and runs entirely in the browser. The Python code performs the actual replay.

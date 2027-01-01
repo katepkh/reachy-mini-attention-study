@@ -4,13 +4,15 @@
 
 A person stands silently on the right. A phone plays speech on the left. Should the robot turn towards the person?
 
-In **trial 16**, a single moment of agreement between sound and face direction would have produced a **+17.36°** target. The rule set before testing required three matching updates within 600 ms. It withheld the turn. Across this replay, repeated agreement removed both false proposals seen with one match while preserving every live speech trial.
+In **trial 16**, a single moment of agreement between sound and face direction would have produced a **+17.36°** target. The rule set before testing required three matching updates within 600 ms. It withheld the turn. With speech flags valid for 800 ms, the three-match rule avoided both false proposals seen with one match and still proposed a turn in every live speech trial.
 
 | Live speech, correct direction | Opposite-side playback, false proposals | Silence, false proposals | Motor commands |
 |:---:|:---:|:---:|:---:|
 | **12/12** | **0/4** | **0/2** | **0** |
 
 The largest software target error was **2.65°** against a marked position. The robot stayed still. Three updates could reuse a face detection. This tests spatial agreement with one operator in one setup. It cannot identify the speaker.
+
+**Recommendation.** Keep three matches as the benchmark. Two matches proposed sooner in all 12 live trials, with a median paired saving of 0.20 s. Test that advantage on fresh recordings before changing the rule. Keep the separate physical demonstration paused until motion checks reliably meet the timing and angle criteria.
 
 [**Explore the trials**](https://katepkh.github.io/reachy-mini-attention-study/) · [Methods and comparisons](METHODS.md) · [Data provenance](PROVENANCE.md) · [Decision logic](attention.py)
 
@@ -29,7 +31,8 @@ The wider project included 66 analysed trials across five selected protocols. Th
 ## What the replay changed about the next test
 
 - **Test two versus three matches on fresh trials.** Two matches produced an earlier first proposal in all 12 live trials. The median paired difference was 0.20 s. The largest difference was 2.81 s. This comparison came after collection. [Inspect the timing](METHODS.md#timing)
-- **Check whether a rule can fire before judging it.** The shortest span of five recorded updates in any live trial was 629.9 ms. Five hits could never fit in 600 ms on these live recordings. [Sampling and detector reuse](METHODS.md#sampling-and-detector-reuse)
+- **Test speech timing alongside match count.** With a 600 ms speech flag, even one match avoided both errors. At 900 ms, two matches produced both errors. This retrospective check used the same recordings. [See the comparison](METHODS.md#speech-timing-and-repeated-agreement)
+- **Check whether a rule can fire before judging it.** The shortest span of five recorded updates in any live trial was 629.9 ms. Five recorded updates never fit within 600 ms in the live trials. [Sampling and detector reuse](METHODS.md#sampling-and-detector-reuse)
 
 ## Reproduce the study
 
@@ -40,6 +43,7 @@ python study.py
 python study.py --trace 16 --hits 1
 python study.py --trace 16 --hits 3
 python study.py --angle 8 --hits 2
+python study.py --speech-sensitivity
 python study.py --export comparisons.csv
 python -m unittest discover -s tests -v
 ```

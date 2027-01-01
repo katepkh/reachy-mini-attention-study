@@ -8,7 +8,7 @@ from xml.etree import ElementTree
 import explorer
 import figure
 from study import (ROOT, VARIANTS, Policy, diagnostics, load, read, score, shortest_span,
-                   summary, validate_sample, wilson)
+                   speech_sensitivity, summary, validate_sample, wilson)
 
 
 class EvidenceTests(unittest.TestCase):
@@ -79,6 +79,47 @@ class EvidenceTests(unittest.TestCase):
         delta = self.audit["speech"]
         self.assertEqual([i for i,x in delta.items() if x], [3, 4, 7, 11, 12])
         self.assertEqual(round(max(delta.values())/1000, 2), 2.61)
+
+    def test_speech_interaction(self):
+        rows = list(speech_sensitivity(self.trials))
+        self.assertEqual(len(rows), 21)
+        for lifetime, expected in [(600, [0, 0, 0]), (800, [2, 0, 0]), (900, [2, 2, 0])]:
+            block = [r for r in rows if r["speech_latch_ms"] == lifetime]
+            self.assertEqual([r["hits"] for r in block], [1, 2, 3])
+            self.assertEqual([r["controls"] for r in block], expected)
+            for row in block:
+                self.assertEqual((row["live"], row["wrong_sign"]), (12, 0))
+                self.assertEqual(row["phone"], row["silent"])
+
+    def test_control_traces_include_next_update(self):
+        # Trial 14 has a gap of 220 ms. A 200 ms excerpt hid the expiry.
+        for number, first, following in [(14, 8.783, 9.003), (16, 10.942, 11.029)]:
+            trial = self.trials[number - 1]
+            self.assertEqual(explorer.decision_trace(trial, 1), [
+                [first, "propose", "pending"],
+                [following, "no_recent_speech", "no_recent_speech"]])
+
+    def test_trace_handles_end_of_recording(self):
+        trial = self.trials[13]
+        last = replace(trial, rows=tuple(s for s in trial.rows if s.ms < 9000))
+        self.assertEqual(explorer.decision_trace(last, 1), [[8.783, "propose", "pending"]])
+        self.assertEqual(explorer.decision_trace(trial, 3), [])
+
+    def test_live_traces_keep_confirmation(self):
+        for index in (3, 11):
+            trace = explorer.decision_trace(self.trials[index - 1], 2)
+            self.assertEqual(trace[0][1:], ["propose", "pending"])
+            self.assertEqual(trace[-1][2], "propose")
+
+    def test_guided_example_timing(self):
+        for index, ages in [(14, [639, 859]), (16, [789, 875])]:
+            trial = self.trials[index - 1]
+            proposal = score(trial, Policy(1))
+            start = next(i for i, r in enumerate(trial.rows) if r.ms == proposal.latency)
+            last = max(s.ms for s in trial.rows[:start+1] if s.speech)
+            self.assertEqual([round(s.ms-last) for s in trial.rows[start:start+2]], ages)
+            if index == 16:
+                self.assertEqual(round(proposal.first, 2), 17.36)
 
     def test_generated_assets(self):
         svg = figure.render(self.trials)

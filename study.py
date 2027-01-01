@@ -170,6 +170,19 @@ def settings():
             yield "sensitivity", f"{field}/{key}", replace(Policy(), **{field: value})
 
 
+def speech_sensitivity(trials):
+    """Post-hoc interaction check, separate from the 63 archived comparisons."""
+    archived = {p for _, _, p in settings()}
+    for lifetime in (0, 400, 600, 800, 900, 1200, 1600):
+        for hits in (1, 2, 3):
+            policy = Policy(required_hits=hits, speech_latch_ms=lifetime)
+            status = ("pre-set" if policy == Policy() else
+                      "archived exploratory" if policy in archived else "new exploratory")
+            yield dict(setting=f"{lifetime} ms / {hits}   {status}",
+                       speech_latch_ms=lifetime, hits=hits,
+                       **summary(score(t, policy) for t in trials))
+
+
 def compare(trials):
     for group, key, policy in settings():
         yield dict(group=group, setting=key, **summary(score(t, policy) for t in trials))
@@ -191,12 +204,20 @@ def main():
     parser.add_argument("--angle", type=float, default=10, help="audio/vision tolerance in degrees")
     parser.add_argument("--trace", type=int, choices=range(1, 19), help="show every decision for one trial")
     parser.add_argument("--export", type=Path, help="write all 63 comparisons to a new CSV")
+    parser.add_argument("--speech-sensitivity", action="store_true",
+                        help="compare speech flag lifetimes and match counts at 10 degrees")
     args = parser.parse_args()
     trials = load()
     policy = Policy(args.hits, args.angle)
     if args.trace:
         for d in replay(trials[args.trace - 1].rows, policy):
             print(f"{d.ms:10.3f} ms  {d.reason:20}", "" if d.target is None else f"{d.target:+.3f}°")
+        return
+    if args.speech_sensitivity:
+        print("Speech flag lifetime / matches required. Retrospective comparison at 10 degrees.")
+        print("Live, playback and silence count trials with proposals. Wrong* counts live trials")
+        print("with a wrong direction. Median time and maximum error cover live proposals.")
+        show(speech_sensitivity(trials))
         return
     table = list(compare(trials))
     if args.export:
