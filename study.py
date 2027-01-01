@@ -2,7 +2,7 @@
 import argparse
 import csv
 from dataclasses import dataclass, replace
-from math import sqrt
+from math import isfinite, sqrt
 from pathlib import Path
 from statistics import median
 from typing import Iterable
@@ -24,17 +24,37 @@ def read(name):
         return list(csv.DictReader(stream))
 
 
+def validate_sample(s):
+    if (s.audio not in {"idle", "track", "fault"} or
+            any(x is not None and not isfinite(x) for x in (s.a, s.b, s.visual)) or
+            not isfinite(s.ms) or s.ms < 0):
+        raise ValueError("invalid observation")
+    if (s.a is not None, s.b is not None) != (s.audio == "track",) * 2:
+        raise ValueError("tracking status and angle fields disagree")
+
+
 def load():
     records = {}
     for r in read("observations.csv"):
         angles = [float(r[k]) if r[k] else None for k in ("a_deg", "b_deg", "visual_deg")]
         sample = Sample(float(r["ms"]), {"0": False, "1": True}[r["speech"]], r["audio"], *angles)
+        validate_sample(sample)
         records.setdefault(int(r["trial"]), []).append(sample)
     if set(records) != set(range(1, 19)):
         raise ValueError("expected trial IDs 1–18")
     trials = []
     for i, r in enumerate(read("trials.csv"), 1):
+        if i not in records:
+            raise ValueError("extra trial metadata")
         rows = records[i]
+        expected = "live" if i <= 12 else "silent" if i <= 14 else "phone_opposite"
+        mark = float(r["face_deg"])
+        sound = float(r["sound_deg"]) if r["sound_deg"] else None
+        if (r["condition"] != expected or
+                mark != ((-20, -10, 10, 20)[(i-1) % 4] if i <= 12 else (-20 if i % 2 else 20)) or
+                sound != {"live": mark, "silent": None, "phone_opposite": -mark}[expected] or
+                any(b.ms <= a.ms for a, b in zip(rows, rows[1:]))):
+            raise ValueError(f"schedule or clock mismatch in trial {i}")
         if int(r["trial"]) != i or len(rows) != int(r["samples"]) or rows[0].ms != 0:
             raise ValueError(f"invalid trial {i}")
         trials.append(Trial(i, r["condition"], float(r["face_deg"]), tuple(rows)))
@@ -86,9 +106,48 @@ def summary(outcomes: Iterable[Outcome]):
     selected = [o for o in outcomes if o.first is not None]
     live = [o for o in selected if o.condition == "live"]
     return dict(live=len(live), controls=len(selected)-len(live),
+                phone=sum(o.condition == "phone_opposite" for o in selected),
+                silent=sum(o.condition == "silent" for o in selected),
+                wrong_trials=sum(o.wrong_sign > 0 for o in live),
                 wrong_sign=sum(o.wrong_sign for o in live),
                 median_ms=median(o.latency for o in live) if live else None,
                 max_error_deg=max((o.max_error for o in live), default=None))
+
+
+def shortest_span(t, count=5):
+    """Minimum elapsed ms spanning count consecutive recorded updates."""
+    return min(b.ms-a.ms for a, b in zip(t.rows, t.rows[count-1:]))
+
+
+def first_support(t):
+    """Indices (one-based) of matching updates supporting the first pre-set proposal."""
+    from attention import distance
+    matches = []
+    p = Policy()
+    for index, (row, decision) in enumerate(zip(t.rows, replay(t.rows, p)), 1):
+        if decision.reason in {"fault", "lockout", "disagree"}:
+            matches.clear()
+        if decision.reason in {"pending", "propose"}:
+            matches.append((index, row))
+        if decision.reason == "propose":
+            return [j for j, m in matches if row.ms-m.ms <= p.window_ms and
+                    distance(m.visual, row.visual) <= p.heading_tolerance_deg]
+    return []
+
+
+def diagnostics(trials):
+    live = [t for t in trials if t.condition == "live"]
+    ids = {(int(r["trial"]), int(r["row"])): int(r["detector_update"])
+           for r in read("updates.csv")}
+    support = {t.index: [ids[t.index, j] for j in first_support(t)] for t in live}
+    times = {t.index: score(t, Policy()).latency for t in live}
+    def savings(policy):
+        return {t.index: times[t.index] - score(t, policy).latency for t in live}
+    return dict(min_span=min(shortest_span(t) for t in live),
+                reuse=[i for i, group in support.items() if len(set(group)) < len(group)],
+                support=support, paired=savings(Policy(2)),
+                speech=savings(Policy(mode="ignore_speech")),
+                distinct=len({p for _, _, p in settings()}))
 
 
 def settings():
@@ -117,12 +176,13 @@ def compare(trials):
 
 
 def show(rows):
-    print(f"{'Policy':36} {'Live':>6} {'Control':>8} {'Median':>10} {'Max error':>10}")
+    print(f"{'Policy':36} {'Live':>6} {'Wrong*':>7} {'Phone':>6} {'Silent':>7} {'Median':>10} {'Max error':>10}")
     for row in rows:
         ms, err = row["median_ms"], row["max_error_deg"]
         latency = "—" if ms is None else f"{ms/1000:.3f} s"
         error = "—" if err is None else f"{err:.3f}°"
-        print(f"{row['setting']:36} {row['live']:3}/12 {row['controls']:6}/6 {latency:>10} {error:>10}")
+        print(f"{row['setting']:36} {row['live']:3}/12 {row['wrong_trials']:7} "
+              f"{row['phone']:4}/4 {row['silent']:5}/2 {latency:>10} {error:>10}")
 
 
 def main():
@@ -145,15 +205,23 @@ def main():
             writer.writeheader()
             writer.writerows(table)
     print("Trials with a proposal. Median time and maximum error use live proposals only.")
+    print("* Live trials with any wrong-direction proposal. Time starts at first observation.")
     show(table[:5])
     print("\nSweep at the pre-set 10° tolerance, listed as degrees/hits")
     show(r for r in table if r["group"] == "grid" and r["setting"].startswith("10.0/"))
     outcomes = [score(t, policy) for t in trials]
     print("\nRequested setting")
     show([dict(setting=f"{args.angle:g}° / {args.hits} hit(s)", **summary(outcomes))])
-    for label, key, n in [("Live", "live", 12), ("Control", "controls", 6)]:
+    for label, key, n in [("Live", "live", 12), ("Pooled controls", "controls", 6), ("Playback", "phone", 4)]:
         low, high = wilson(summary(outcomes)[key], n)
         print(f"{label} nominal 95% Wilson interval: {low:.1%} to {high:.1%}")
+    audit = diagnostics(trials)
+    print(f"Minimum live five-update span: {audit['min_span']:.1f} ms (window 600 ms)")
+    print("Inferred detector reuse at first proposal in trials:", audit["reuse"])
+    print(f"Paired median saving at two matches: {median(audit['paired'].values())/1000:.2f} s")
+    changed = [x for x in audit["speech"].values() if x != 0]
+    print(f"Removing speech check changed {len(changed)} live times by up to {max(map(abs, changed))/1000:.2f} s")
+    print(f"{len(table)} comparisons, {audit['distinct']} distinct settings.")
     print("One operator, one setup. Offline replay only.")
 
 

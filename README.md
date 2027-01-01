@@ -1,18 +1,39 @@
 # When should Reachy Mini turn?
 
-**Audio-visual sensor fusion · Offline policy replay · Kateryna Pakhomova**
+**Audio-visual perception · Offline decision study · Kateryna Pakhomova**
 
-A person stands to the robot’s right. A phone plays speech to its left. Should the robot turn towards the visible person?
+A person stands silently on the right. A phone plays speech on the left. Should the robot turn towards the person?
 
-In trial 16, a single audio-visual match would have sent a **+17.36°** target to the decision log. Waiting for repeated agreement prevented that false proposal. This repository lets you replay that failure, change the rule and inspect the effect on every trial. The robot stayed still throughout this evaluation.
+In **trial 16**, a single moment of agreement between sound and face direction would have produced a **+17.36°** target. The rule set before testing required three matching updates within 600 ms. It withheld the turn. Across this replay, repeated agreement removed both false proposals seen with one match while preserving every live speech trial.
 
-[Open the interactive comparison locally](results/explore.html) · [Study design and data](METHODS.md) · [Inspect the trial outcomes](data/trials.csv)
+| Live speech, correct direction | Opposite-side playback, false proposals | Silence, false proposals | Motor commands |
+|:---:|:---:|:---:|:---:|
+| **12/12** | **0/4** | **0/2** | **0** |
 
-![A trial-by-trial plot. One match produces two false proposals. Two and three matches preserve all 12 live trials with no control proposals.](results/attention.svg)
+The largest software target error was **2.65°** against a marked position. The robot stayed still. Three updates could reuse a face detection. This tests spatial agreement with one operator in one setup. It cannot identify the speaker.
 
-## Run the analysis
+[**Explore the trials**](https://katepkh.github.io/reachy-mini-attention-study/) · [Methods and comparisons](METHODS.md) · [Data provenance](PROVENANCE.md) · [Decision logic](attention.py)
 
-Use Python 3.10 or newer. No packages, network access, recordings or robot hardware are required. For a visual walkthrough, download the repository and open **results/explore.html** in a browser. GitHub shows the source of the HTML file.
+![One match triggered a false proposal during silence and another during phone playback. Two and three matches preserved live coverage with neither false proposal.](results/attention.svg)
+
+Of 21 attempts, 18 met the protocol. All three exclusions were playback attempts, leaving **four of seven** for scoring. The [redacted ledger](data/attempt_ledger.csv) records each disposition.
+
+## Decisions I made
+
+The wider project included 66 analysed trials across five selected protocols. This release replays only the 18 horizontal trials. Two decisions from separate parts of the project explain how I handled evidence that fell short.
+
+**Reject the first laptop measurement method.** None of 240 predeclared threshold combinations met the selection rule in a 12-trial pilot. I replaced the fixed mouth-region measurement and kept the second pilot exploratory. [Measurement decision](METHODS.md#measurement-decision)
+
+**Pause the physical demonstration.** In November a separate laptop camera and microphone cue triggered a preset +15° turn. The controller stopped the sequence on an early pose reading outside tolerance. A later reading was near the target, but the arrival time was unknown. Two motion-only checks on the same robot also fell short. No live sequence completed, and there was no integrated phone-playback outcome. The cause remains unresolved. This prototype never ran the policy evaluated here. [Motion record summary](METHODS.md#motion-decision)
+
+## What the replay changed about the next test
+
+- **Test two versus three matches on fresh trials.** Two matches produced an earlier first proposal in all 12 live trials. The median paired difference was 0.20 s. The largest difference was 2.81 s. This comparison came after collection. [Inspect the timing](METHODS.md#timing)
+- **Check whether a rule can fire before judging it.** The shortest span of five recorded updates in any live trial was 629.9 ms. Five hits could never fit in 600 ms on these live recordings. [Sampling and detector reuse](METHODS.md#sampling-and-detector-reuse)
+
+## Reproduce the study
+
+Python 3.10+ with the standard library is sufficient. No robot, media files or network connection are needed after download.
 
 ```bash
 python study.py
@@ -23,41 +44,8 @@ python study.py --export comparisons.csv
 python -m unittest discover -s tests -v
 ```
 
-The decision model consumes 1,077 time-ordered observations across 18 trials. It has no access to the condition, reference angle or expected decision. Tests compare the replay against the original per-trial outcomes and 63 archived comparisons, including overlapping settings.
-
-## What changed the decision?
-
-**The rule set before testing** required three consistent observations in 600 ms. It proposed the correct direction on all 12 live trials. It withheld proposals in four opposite-side phone trials and two silent trials. Across live targets the largest error relative to a marked position was **2.65°**.
-
-**Diagnostic replays** use the same observations. Only the first row was specified before this test. Each fraction counts trials with at least one proposal. A proposal in a control is an error.
-
-| Decision rule | Live speech | Controls | Median time¹ | Largest live target error |
-|:--|--:|--:|--:|--:|
-| Audio + vision, three matches | 12/12 | 0/6 | 3.03 s | 2.65° |
-| Audio + vision, two matches | 12/12 | 0/6 | 2.40 s | 2.65° |
-| Audio + vision, one match | 12/12 | 2/6 | 2.24 s | 2.63° |
-| Audio + vision, speech check disabled | 12/12 | 0/6 | 3.03 s | 2.65° |
-| Vision alone | 12/12 | 6/6 | 0.31 s | 2.39° |
-| Audio alone, front hypothesis | 12/12 | 4/6 | 2.29 s | 37.04° |
-
-¹ Time from the first recorded observation to the first proposal in live trials that triggered. The clock includes waiting before speech. The audio-only rule made four wrong-sign proposals. Detection counts alone conceal that failure.
-
-### Why trial 16 matters
-
-The face was at +20° and the phone at −20°. At 10.942 s the estimated acoustic heading briefly agreed with the face. The last speech flag was 789 ms old, just inside the 800 ms window. The next observation arrived after the window closed. With one match, the system proposed a turn. With three, it waited and never proposed one.
-
-### What I would test next
-
-Two matches preserved the same trial counts as three. The difference between the two medians was **0.63 s**. Pair each trial with itself and the median time saved was **0.20 s**. These answer different questions. I would compare both rules prospectively, with more speakers, rooms and playback positions, including a phone next to the visible face.
-
-## Where the evidence stops
-
-- The 18 accepted trials came from 21 attempts in one setup with one operator. All three exclusions were phone trials. With only six controls, the nominal 95% Wilson interval for the observed false-proposal fraction extends to **39.0%**. The experiment tests spatial agreement, and cannot establish who is speaking.
-- The broader project covered 42 passive robot trials and 24 laptop trials across five protocols. Only the 18 horizontal trials are replayed here.
-- In a separate hardware check, a 15° target produced about 9° of measured rotation. Two follow-up checks also fell short. I paused integration. The cause remains unresolved and the full interaction remains unverified.
+For offline use, download the repository and open `results/explore.html` in a browser. The [replay](study.py) scores the same 1,077 updates across 63 archived comparison rows representing 46 distinct settings. [Verification workflow](.github/workflows/replay.yml)
 
 ## My contribution
 
-I designed the experiments, ran the trials, assessed failures and made the decision to pause hardware testing. I used AI coding assistance for implementation, analysis and preparation of this independent replay. The release contains derived numeric observations and an offline reconstruction of the decision logic. It excludes raw media, device identifiers and robot control software.
-
-[Decision logic](attention.py) · [Scoring and sweeps](study.py) · [Regression tests](tests/test_study.py) · [Reference results](data/reference.csv)
+I set the research goals, designed the experimental protocols, ran the trials, reviewed failures and decided when to stop testing. I used AI coding assistance for implementation, analysis, documentation and preparation of the offline replay. The public extract excludes raw media, device identifiers and robot control software.

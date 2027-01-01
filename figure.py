@@ -2,7 +2,7 @@
 from html import escape
 from statistics import median
 
-from study import ROOT, Policy, load, score, summary
+from study import ROOT, Policy, load, score, summary, diagnostics
 
 INK, MUTED, BG = "#102d36", "#465e65", "#fafaf7"
 TEAL, RED, GRID = "#007567", "#ba411e", "#cbd6d4"
@@ -38,42 +38,44 @@ def render(trials):
     text(1530, 67, "KATERYNA PAKHOMOVA     /     2026", 23, MUTED, 700, "end")
     line(70, 92, 1530, 92, INK, 3)
     text(68, 189, "When should Reachy Mini turn?", 82, INK, 700)
-    text(71, 249, "A replay of 18 trials tests how often sound direction and face position need to agree.", 33)
+    text(71, 249, "Offline study of software targets across 18 trials. No motor commands were sent.", 33)
     for x, kind, label in [(86, "yes", "Correct direction"), (482, "wrong", "False turn proposal"),
                            (907, "hold", "No proposal")]:
         dot(x, 317, kind)
         text(x+30, 326, label, 26, MUTED)
     line(70, 359, 1530, 359)
-    for x, label in [(75, "Matches"), (367, "Live speech"), (975, "Controls"), (1334, "Median time")]:
+    for x, label in [(75, "Matches"), (367, "Live speech"), (934, "Silent"), (1080, "Phone"), (1340, "Median time")]:
         text(x, 404, label, 29, INK, 700)
     for x, label in [(75, "within 600 ms"), (367, "12 trials at four angles"),
-                      (975, "2 silent  /  4 playback"), (1334, "to first proposal")]:
+                      (934, "2 trials"), (1080, "4 opposite-side"), (1340, "to first proposal")]:
         text(x, 442, label, 22, MUTED)
-    live_times = {}
     for hits in range(1, 6):
         y = 507 + (hits-1)*84
         outcomes = [score(t, Policy(hits)) for t in trials]
         stats = summary(outcomes)
-        live_times[hits] = [o.latency for o in outcomes if o.condition == "live"]
         if hits == 3:
             add(f'<rect x="56" y="{y-42}" width="1488" height="84" fill="#def0e9"/>')
             text(148, y+9, "PRE-SET", 22, TEAL, 700)
         line(70, y-42, 1530, y-42)
         text(80, y+13, hits, 38, INK, 700)
+        if hits == 5:
+            text(148, y+9, "INFEASIBLE*", 22, MUTED, 700)
         for j, o in enumerate(outcomes):
-            x = 380 + j*43 if j < 12 else 989 + (j-12)*47
+            x = 380 + j*43 if j < 12 else (950 + (j-12)*47 if j < 14 else 1096 + (j-14)*48)
             kind = "hold" if o.first is None else ("yes" if o.condition == "live" and
                                                     not o.wrong_sign else "wrong")
             dot(x, y, kind)
-        line(1059, y-18, 1059, y+18, "#a9b7b8")
+        line(1048, y-18, 1048, y+18, "#a9b7b8")
         ms = stats["median_ms"]
         text(1498, y+11, "—" if ms is None else f"{ms/1000:.2f} s", 34, INK, 700, "end")
     line(70, 885, 1530, 885, INK, 3)
-    text(70, 947, "Two and three matches gave the same trial counts.", 40, TEAL, 700)
-    pair = median(b-a for a, b in zip(live_times[2], live_times[3])) / 1000
-    text(70, 998, f"Two matches saved a median of {pair:.2f} s within paired live trials. A fresh test is needed.", 30)
-    text(70, 1065, "Times start at the first observation and include only live trials with proposals. Each mark is one trial.", 24, MUTED)
-    text(70, 1106, "One operator, one setup, 10° agreement tolerance. Only the three-match rule was set before data collection.", 24, MUTED)
+    audit = diagnostics(trials)
+    text(70, 948, "Three matches removed both false proposals in this replay.", 40, TEAL, 700)
+    pair = median(audit["paired"].values()) / 1000
+    text(70, 997, f"Two matches also retained all 12 live trials and proposed a median {pair:.2f} s earlier within trials.", 29)
+    text(70, 1054, f"* Five updates took at least {audit['min_span']:.1f} ms in live trials. The rule allowed only 600 ms.", 25, MUTED)
+    text(70, 1093, "Times start at the first observation and include responding live trials only. Each mark represents one trial.", 23, MUTED)
+    text(70, 1126, "One operator, one setup. Only the three-match rule at 10° was set before testing. Updates may reuse detections.", 23, MUTED)
     return "\n".join(lines + ["</svg>", ""])
 
 

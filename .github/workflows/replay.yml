@@ -15,4 +15,4 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s tests -v
       - run: python study.py
-      - run: python figure.py && python explorer.py && git diff --exit-code -- results
+      - run: python figure.py && python explorer.py && git diff --exit-code -- results docs
